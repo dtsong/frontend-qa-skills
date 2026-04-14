@@ -10,15 +10,15 @@ A suite of Claude Code skills for component-level frontend QA in Next.js App Rou
 # 1. Clone the skill suite
 git clone https://github.com/dtsong/frontend-qa-skills.git
 
-# 2. Install globally — works with every Next.js project
+# 2. Install globally (macOS / Linux / WSL)
 ./frontend-qa-skills/install.sh --global
+
+# 2. Install globally (Windows PowerShell)
+# powershell -ExecutionPolicy Bypass -File frontend-qa-skills\install.ps1 -Global
 
 # 3. Start Claude Code in any Next.js project
 cd /path/to/your-nextjs-app && claude
 # then type: /qa
-
-# Alternative: install into one specific project only
-# ./frontend-qa-skills/install.sh /path/to/your-nextjs-app
 ```
 
 ## Slash Commands
@@ -102,19 +102,53 @@ flowchart TD
 
 See [CATALOG.md](CATALOG.md) for trigger keywords, pipeline diagram, and sizing details.
 
-## Installation Options
+## Installation
+
+### macOS / Linux
 
 ```bash
-# Globally — recommended (available to all projects)
-./install.sh --global
+git clone https://github.com/dtsong/frontend-qa-skills.git
 
-# Per-project (when you want project-scoped installation)
-./install.sh /path/to/your-nextjs-app
+# Global install (all projects)
+./frontend-qa-skills/install.sh --global
 
-# Role subsets — global or per-project
-./install.sh --role diagnosis --global
-./install.sh --role remediation --global
+# Project-specific install
+./frontend-qa-skills/install.sh /path/to/your-nextjs-app
 ```
+
+### Windows (PowerShell)
+
+```powershell
+git clone https://github.com/dtsong/frontend-qa-skills.git
+
+# Global install (all projects)
+powershell -ExecutionPolicy Bypass -File frontend-qa-skills\install.ps1 -Global
+
+# Project-specific install
+powershell -ExecutionPolicy Bypass -File frontend-qa-skills\install.ps1 -TargetDir C:\path\to\your-nextjs-app
+```
+
+### Windows (WSL / Git Bash)
+
+```bash
+git clone https://github.com/dtsong/frontend-qa-skills.git
+
+# Global install (all projects)
+./frontend-qa-skills/install.sh --global
+
+# Project-specific install
+./frontend-qa-skills/install.sh /path/to/your-nextjs-app
+```
+
+### Options
+
+Both `install.sh` and `install.ps1` support the same options:
+
+| Option | Bash | PowerShell | Description |
+|--------|------|------------|-------------|
+| Global install | `--global` | `-Global` | Install to ~/.claude/ for all projects |
+| Role preset | `--role diagnosis` | `-Role diagnosis` | Install skill subset |
+| Force reinstall | `--force` | `-Force` | Remove and reinstall |
 
 See [CATALOG.md](CATALOG.md) for role presets and global vs project comparison.
 
